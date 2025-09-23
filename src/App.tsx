@@ -14,10 +14,12 @@ function mulberry32(seed: number) {
 
 // 토큰 분리: 단어(유니코드 \w) | 비단어(공백, 구두점 등)
 const tokenize = (text: string): string[] => {
-  return text.match(/\w+|\W+/gu) ?? [text];
+  return text.match(/[\p{L}\p{N}_]+|[^\p{L}\p{N}_]+/gu) ?? [text];
 };
 
-const isWord = (tok: string) => /^\w+$/u.test(tok);
+// 기존: /^\w+$/u
+const isWord = (tok: string) => /^[\p{L}\p{N}_]+$/u.test(tok);
+
 
 // n개 무작위 선택(중복 없음)
 function sampleUnique<T>(arr: T[], n: number, rand: () => number) {
